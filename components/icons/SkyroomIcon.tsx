@@ -1,0 +1,35 @@
+import React from "react";
+
+const SkyroomIcon = () => {
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+    >
+      <rect width="32" height="32" fill="url(#pattern0_6258_21973)" />
+      <defs>
+        <pattern
+          id="pattern0_6258_21973"
+          patternContentUnits="objectBoundingBox"
+          width="1"
+          height="1"
+        >
+          <use xlinkHref="#image0_6258_21973" transform="scale(0.025)" />
+        </pattern>
+        <image
+          id="image0_6258_21973"
+          width="40"
+          height="40"
+          preserveAspectRatio="none"
+          xlinkHref="data:image/png;base64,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"
+        />
+      </defs>
+    </svg>
+  );
+};
+
+export default SkyroomIcon;

@@ -1,0 +1,53 @@
+.rtl-editor {
+  direction: rtl;
+  text-align: right;
+  min-height: 200px;
+  outline: none;
+}
+
+.rtl-editor p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: right;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+}
+
+.rtl-editor ul,
+.rtl-editor ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+.rtl-editor blockquote {
+  border-right: 3px solid #e9ecef;
+  border-left: none;
+  padding-right: 1rem;
+  padding-left: 0;
+  margin-right: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.toolbar button {
+  border: 1px solid #e9ecef;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: white;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.toolbar button:hover {
+  background-color: #f8f9fa;
+}
+
+.toolbar button.is-active {
+  background-color: #e9ecef;
+}

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="b8ef0afc-a059-49c8-91c9-4895859255bc" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/PostCardPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/comment-badge.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/comment-node.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/mock-data.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/special-reactions.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/topic-reply-form.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/JickoPick/types.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/post-card/comment-card.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/post-card/index.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/post-card/shared.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/post-card/topic-card.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/components/ui/use-post-actions.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/Type=Dislike.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/Type=Flower.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/Type=Heart.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/Type=Like.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/Type=Pokerface.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/images/JickoPick/emoji-normal.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/jickopick/[slug]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/app/jickopick/[slug]/page.tsx" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="3DyjQXFWFsk5Gznn0vT8Nh5ULFO" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "feature/HANIL-1419-single-topic-jik",
+    "js.debugger.nextJs.config.created.client": "true",
+    "js.debugger.nextJs.config.created.server": "true",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="npm.Next.js: server-side">
+    <configuration name="Next.js: debug client-side" type="JavascriptDebugType" uri="http://localhost:3000/">
+      <method v="2" />
+    </configuration>
+    <configuration name="Next.js: server-side" type="js.build_tools.npm">
+      <package-json value="$PROJECT_DIR$/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-WS-261.24374.125" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="b8ef0afc-a059-49c8-91c9-4895859255bc" name="Changes" comment="" />
+      <created>1779261189036</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1779261189036</updated>
+      <workItem from="1779261190750" duration="10000" />
+    </task>
+    <servers />
+  </component>
+</project>

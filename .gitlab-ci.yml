@@ -1,0 +1,84 @@
+stages:
+  - merge-test
+  - build-push
+  - log
+  - trigger
+
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_NAME: $CI_REGISTRY_IMAGE/dev
+  IMAGE_TAG: $CI_COMMIT_SHORT_SHA
+  NEXT_PUBLIC_API_URL: "https://dev.api.hanil.life/api/v2/"
+  NEXT_PUBLIC_STATE: "dev"
+
+merge-test:
+  stage: merge-test
+  image: docker:latest
+  services:
+    - name: docker:latest-dind
+      alias: docker
+  script:
+    - docker build --build-arg NEXT_PUBLIC_API_URL="${NEXT_PUBLIC_API_URL}" .
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "develop"'
+      when: always
+    - when: never
+  tags:
+    - hanil-docker-test
+
+build-push:
+  stage: build-push
+  image: docker:latest
+  services:
+    - name: docker:latest-dind
+      alias: docker
+  before_script: 
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  script:
+    - docker build --build-arg NEXT_PUBLIC_API_URL="${NEXT_PUBLIC_API_URL}" --build-arg NEXT_PUBLIC_STATE="${NEXT_PUBLIC_STATE}" -t $IMAGE_NAME:$IMAGE_TAG -t $IMAGE_NAME:latest .
+    - docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker push $IMAGE_NAME:latest
+  only:
+    - develop
+  tags:
+    - hanil-docker
+
+log:
+  stage: log
+  script:
+    - echo "Logging CI run..."
+    - echo "Runner executed at $(date '+%Y-%m-%d %H:%M:%S')" >> /tmp/deploy-runner.log
+    - |
+      if [ -n "$CI_COMMIT_BEFORE_SHA" ] && [ "$CI_COMMIT_BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && [ -n "$CI_COMMIT_SHA" ]; then
+        echo "Commits in this deploy:" > /tmp/deploy-log.txt
+        git log $CI_COMMIT_BEFORE_SHA..$CI_COMMIT_SHA --pretty=format:"- *%an*: \`%s\`" >> /tmp/deploy-log.txt
+      else
+        echo "No commits in this deploy" > /tmp/deploy-log.txt
+      fi
+  needs:
+    - build-push
+  only:
+    - develop
+  tags:
+    - hanil-dev
+
+trigger:
+  stage: trigger
+  script:
+    - |
+      curl -X POST \
+        --fail \
+        -F token=$TRIGGER_TOKEN \
+        -F ref=main \
+        -F "variables[SERVICE_NAME]=dev-front" \
+        -F "variables[IMAGE_NAME]=$IMAGE_NAME" \
+        -F "variables[SOURCE_STAGE]=dev" \
+        "$CI_SERVER_URL/api/v4/projects/66/trigger/pipeline"
+  needs:
+    - build-push
+    - log
+  only:
+    - develop
+  tags:
+    - hanil-dev
